@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["contracts/pool", "contracts/factory"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+soroban-sdk = { version = "30.0.0" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+panic = "abort"
+
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true
